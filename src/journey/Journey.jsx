@@ -8,7 +8,7 @@ import './style.css';
 const STORE = 'fa-journey-v1';
 const OUT_MS = 180;      // question leaves
 const AUTO_MS = 340;     // pause after a single-choice pick before moving on
-const MATCH_MS = 2200;   // "finding your matches" before results
+const MATCH_TICK = 140;  // loader adds 4% per tick: about 3.5s, as in the original design
 
 const EMPTY = { step: 0, start: 0, path: null, answers: { types: [] }, contact: { first: '', last: '', email: '', phone: '' }, consent: false };
 
@@ -227,6 +227,50 @@ function Contact({ s, state, setContact, setConsent, tried }) {
   );
 }
 
+/* ---------- matching: the original "Finding your best match" loader ----------
+   A % complete bar, then four rows that go waiting -> Checking… -> Completed. */
+function Matching({ path, answers, onDone }) {
+  const fast = reduceMotion();
+  const [ld, setLd] = useState(fast ? 100 : 0);
+  const done = useRef(onDone);
+  done.current = onDone;
+  useEffect(() => {
+    if (fast) { const t = setTimeout(() => done.current(), 300); return () => clearTimeout(t); }
+    let t;
+    const iv = setInterval(() => setLd((n) => {
+      const v = Math.min(100, n + 4);
+      if (v >= 100) { clearInterval(iv); t = setTimeout(() => done.current(), 450); }
+      return v;
+    }), MATCH_TICK);
+    return () => { clearInterval(iv); clearTimeout(t); };
+  }, [fast]);
+  const types = summarize(PATHS.relief.steps[1], answers.types);
+  const rows = path === 'loan'
+    ? ['Checking lenders who work with your credit', 'Comparing rates and terms', 'Comparing Forbes Advisor ratings', 'Lining up your offers']
+    : ['Checking specialists licensed in your state', `Matching specialists who handle ${types ? types.toLowerCase().replace(/, ([^,]*)$/, ' and $1') : 'your debt'}`, 'Comparing Forbes Advisor ratings', 'Lining up your free call'];
+  return (
+    <div className="jy-q jy-in-fwd jy-matching">
+      <div className="jy-wbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={ld}>
+        <span className="jy-wtrack"><i style={{ width: `${ld}%` }}></i></span><b>{ld}% complete</b>
+      </div>
+      <p className="fa-eb">Matching</p>
+      <h1 className="fa-q">Finding your <em>{path === 'loan' ? 'best offers' : 'best match'}</em>…</h1>
+      <p className="fa-help">We’re comparing {path === 'loan' ? 'lenders' : 'partners'} rated by Forbes Advisor against your answers.</p>
+      <div className="jy-wait" aria-live="polite">
+        {rows.map((label, i) => {
+          const at = (i + 1) * 25, ok = ld >= at, now = !ok && ld >= at - 25;
+          return (
+            <div key={label} className={`r ${ok ? 'ok' : now ? 'now' : ''}`}>
+              <i><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></i>
+              <span>{label}</span><em>{ok ? 'Completed' : now ? 'Checking…' : ''}</em>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 /* ---------- journey ---------- */
 export default function Journey({ path: entry }) {
   const [state, setState] = useState(() => load(entry));
@@ -316,7 +360,6 @@ export default function Journey({ path: entry }) {
       return;
     }
     setMatching(true);
-    later(() => { window.location.hash = PATHS[state.path].results.slice(1); }, reduceMotion() ? 300 : MATCH_MS);
   };
 
   /* Keyboard: A–G picks an option, Enter continues */
@@ -348,7 +391,7 @@ export default function Journey({ path: entry }) {
       <header className="j-hd"><a href="#/" aria-label="Home"><img src="/assets/img/forbes-advisor.svg" alt="Forbes Advisor" /></a><nav>Advertiser Disclosure</nav></header>
       <div className="j-body has-report">
         <main ref={mainRef}>
-          <div className="fa-nav">
+          <div className={`fa-nav ${matching ? "jy-nav-off" : ""}`}>
             <button type="button" className={`fa-back jy-back ${matching ? 'off' : ''}`} onClick={back} disabled={matching} aria-label={state.step === state.start ? 'Back to home' : 'Previous question'}><Arrow back /></button>
             <span className="fa-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} aria-label="Progress">
               <i style={{ width: `${progress}%` }}></i>
@@ -359,17 +402,7 @@ export default function Journey({ path: entry }) {
           </div>
 
           {matching ? (
-            <div className="jy-q jy-in-fwd jy-matching" aria-live="polite">
-              <span className="jy-spin" aria-hidden="true" />
-              <p className="fa-eb path"><i></i>{PATHS[state.path].name}</p>
-              <h1 className="fa-q">Finding your {state.path === 'loan' ? 'best offers' : 'best match'}…</h1>
-              <ul className="jy-checks">
-                {(state.path === 'loan'
-                  ? ['Checking lenders for your credit', 'Comparing rates and terms', 'Sorting your offers']
-                  : ['Reviewing what you owe', 'Finding specialists near you', 'Checking who can call ' + (summarize(PATHS.relief.steps[2], state.answers.time) || '').toLowerCase()]
-                ).map((t, i) => <li key={t} style={{ '--d': `${i * 600}ms` }}><Check /> {t}</li>)}
-              </ul>
-            </div>
+            <Matching path={state.path} answers={state.answers} onDone={() => { window.location.hash = PATHS[state.path].results.slice(1); }} />
           ) : (
             <form key={qKey} className={`jy-q ${phase === 'out' ? `jy-out-${dir}` : `jy-in-${dir}`}`} onSubmit={(e) => { e.preventDefault(); submit(); }} noValidate>
               <p className={`fa-eb ${state.step ? 'path' : ''}`}>{state.step ? <i></i> : null}{s.eyebrow(state.answers)}</p>
