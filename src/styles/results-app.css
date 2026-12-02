@@ -2363,9 +2363,3 @@
 
 
 
-
-/* Sand "Why you matched" box: no white surfaces inside it. Notes sit flush with the rows. */
-.scr-results .funnel-results-summary .funnel-portrait-note,
-.scr-results .funnel-results-pin .funnel-portrait-note { background: transparent; box-shadow: none; padding-inline: 0; }
-.scr-results .funnel-results-summary .funnel-results-glyph,
-.scr-results .funnel-results-pin .funnel-results-glyph { background: transparent; }
