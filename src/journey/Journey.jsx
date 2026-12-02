@@ -227,6 +227,35 @@ function Contact({ s, state, setContact, setConsent, tried }) {
   );
 }
 
+/* ---------- headline word rise ----------
+   Each word slides up inside its own mask (540ms, 40ms stagger).
+   Keeps <em> accents on their words. Remounting the title replays it. */
+function RiseTitle({ children, className = 'fa-q' }) {
+  const toks = [];
+  React.Children.toArray(children).forEach((c) => {
+    const text = typeof c === 'string' || typeof c === 'number' ? String(c) : (c && c.props && typeof c.props.children === 'string' ? c.props.children : null);
+    if (text == null) return;
+    const Wrap = typeof c === 'object' ? c.type : null;
+    text.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) toks.push({ space: true });
+      else toks.push({ text: part, Wrap });
+    });
+  });
+  let i = 0;
+  const label = toks.map((t) => (t.space ? ' ' : t.text)).join('');
+  return (
+    <h1 className={className} aria-label={label}>
+      {toks.map((t, k) => {
+        if (t.space) return ' ';
+        const idx = i++;
+        const inner = t.Wrap ? <t.Wrap>{t.text}</t.Wrap> : t.text;
+        return <span key={k} className="jy-word" style={{ '--word-index': idx }} aria-hidden="true"><span>{inner}</span></span>;
+      })}
+    </h1>
+  );
+}
+
 /* ---------- matching: the original "Finding your best match" loader ----------
    A % complete bar, then four rows that go waiting -> Checking… -> Completed. */
 function Matching({ path, answers, onDone }) {
@@ -254,7 +283,7 @@ function Matching({ path, answers, onDone }) {
         <span className="jy-wtrack"><i style={{ width: `${ld}%` }}></i></span><b>{ld}% complete</b>
       </div>
       <p className="fa-eb">Matching</p>
-      <h1 className="fa-q">Finding your <em>{path === 'loan' ? 'best offers' : 'best match'}</em>…</h1>
+      <RiseTitle>Finding your <em>{path === 'loan' ? 'best offers' : 'best match'}</em>…</RiseTitle>
       <p className="fa-help">We’re comparing {path === 'loan' ? 'lenders' : 'partners'} rated by Forbes Advisor against your answers.</p>
       <div className="jy-wait" aria-live="polite">
         {rows.map((label, i) => {
@@ -406,7 +435,7 @@ export default function Journey({ path: entry }) {
           ) : (
             <form key={qKey} className={`jy-q ${phase === 'out' ? `jy-out-${dir}` : `jy-in-${dir}`}`} onSubmit={(e) => { e.preventDefault(); submit(); }} noValidate>
               <p className={`fa-eb ${state.step ? 'path' : ''}`}>{state.step ? <i></i> : null}{s.eyebrow(state.answers)}</p>
-              <h1 className="fa-q">{s.q}</h1>
+              <RiseTitle>{s.q}</RiseTitle>
               <p className="fa-help">{help}</p>
               <div className="fa-div">
                 {s.type === 'contact'

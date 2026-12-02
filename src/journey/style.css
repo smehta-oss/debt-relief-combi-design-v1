@@ -249,3 +249,10 @@
 .scr-journey .jy-solo .jy-wait .r i{width:22px;height:22px;border-width:1.5px}
 .scr-journey .jy-solo .jy-wait .r.ok i{background:var(--accent);border-color:var(--accent)}
 .scr-journey .jy-solo .jy-wait .r em{font-size:10.5px;letter-spacing:.14em}
+
+/* Headline word rise: each word slides up inside its own mask */
+.scr-journey .jy-word{--headline-rise:540ms;--headline-stagger:40ms;--headline-ease:cubic-bezier(.3,.7,.3,1);--headline-descender:.14em;
+ display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:var(--headline-descender);margin-bottom:calc(-1 * var(--headline-descender))}
+.scr-journey .jy-word>span{display:inline-block;animation:jy__word-rise var(--headline-rise) var(--headline-ease) both;animation-delay:calc(var(--word-index) * var(--headline-stagger))}
+@keyframes jy__word-rise{from{transform:translateY(110%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.scr-journey .jy-word>span{animation:none}}
