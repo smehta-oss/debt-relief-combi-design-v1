@@ -319,7 +319,7 @@ export default function Journey({ path: entry }) {
 
   const s = currentStep(state.path, state.step);
   const value = answerOf(state, s);
-  const hasAnswer = s.type === 'multi' ? (value || []).length > 0 : s.type === 'contact' ? true : value != null;
+  const hasAnswer = s.type === 'multi' ? (value || []).some((v) => s.options.some((o) => o.v === v)) : s.type === 'contact' ? true : value != null;
 
   /* Animate the question out, swap state, animate the next one in */
   const goTo = useCallback((patch, direction) => {
@@ -443,6 +443,7 @@ export default function Journey({ path: entry }) {
                       setContact={(p) => setState((st) => ({ ...st, contact: { ...st.contact, ...p } }))}
                       setConsent={(v) => setState((st) => ({ ...st, consent: v }))} />
                   : <Options s={s} value={value} onPick={pick} />}
+                {s.info ? <p className="fa-claims jy-info"><span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>{s.info}</span></p> : null}
               </div>
               {s.note ? <div className="gap"><div className="fa-note"><span className="fa-mark">F</span><span><b>{s.note[0]}</b> {s.note[1]}</span></div></div> : null}
               <button type="submit" className="fa-btn jy-btn" aria-disabled={!hasAnswer}>

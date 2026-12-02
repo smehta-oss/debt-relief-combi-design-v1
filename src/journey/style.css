@@ -256,3 +256,6 @@
 .scr-journey .jy-word>span{display:inline-block;animation:jy__word-rise var(--headline-rise) var(--headline-ease) both;animation-delay:calc(var(--word-index) * var(--headline-stagger))}
 @keyframes jy__word-rise{from{transform:translateY(110%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.scr-journey .jy-word>span{animation:none}}
+.scr-journey .jy-info{margin-top:14px;line-height:1.45}
+.scr-journey .jy-info span{align-items:flex-start}
+.scr-journey .jy-info svg{flex:none;margin-top:1px}
