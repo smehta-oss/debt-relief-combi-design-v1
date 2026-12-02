@@ -1386,3 +1386,4 @@
 .scr-landing-borrow-or-debt .pq-grid::before,.scr-landing-borrow-or-debt .pq-grid::after{background-size:260px 260px!important}
 .scr-landing-borrow-or-debt .pq-grid::before{background-position:calc(var(--gx) - 129.5px) calc(var(--gy) - 129.5px)!important}
 .scr-landing-borrow-or-debt .pq-grid::after{background-position:calc(var(--gx) + .5px) calc(var(--gy) + .5px)!important}
+.scr-landing-borrow-or-debt .pq-h{font-weight:400!important;letter-spacing:-.02em!important}
