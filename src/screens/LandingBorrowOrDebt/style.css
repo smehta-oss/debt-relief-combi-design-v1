@@ -13,14 +13,13 @@
 
 
 .scr-landing-borrow-or-debt{
-  --bg:#f7f3f0; --surface:#f7f3f0; --raised:#fbf9f7; --white:#fff;
+  --surface:var(--bg); --raised:#fbf9f7; --white:#fff;
   --ink:hsl(246 10% 9.3%); --ink-2:hsl(246 5.6% 35.3%); --muted:hsl(246 4% 50%); --ink-inverse:#fff;
   --line:hsl(246 25% 92.2%); --line-2:hsl(246 32.7% 95.9%);
-  --accent:#2448d8; --accent-soft:color-mix(in srgb,#2448d8 10%,#fff); --accent-line:color-mix(in srgb,#2448d8 23%,#fff);
+  --accent-soft:color-mix(in srgb,var(--accent) 10%,#fff); --accent-line:color-mix(in srgb,var(--accent) 23%,#fff);
   --campaign-blue:#2c4fd9; --lavender:#8f9bf0;
   --action:hsl(246 10% 9.3%); --action-2:color-mix(in srgb,hsl(246 10% 9.3%) 91%,#fff);
-  --success:#0f9a74; --success-soft:color-mix(in srgb,#0f9a74 10%,#fff);
-  --danger:#cf3f2a; --rating:#bb7d0d;
+  --success-soft:color-mix(in srgb,var(--success) 10%,#fff);
   --badge:rgb(242 241 248);
   --dark:#141318; --dark-2:#1d1c22; --dark-line:rgb(255 255 255 / .08);
 
@@ -28,13 +27,11 @@
   --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
   --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 
-  --r-card:14px; --r-control:12px; --r-icon:9px; --r-sheet:16px; --r-pill:999px;
+  --r-icon:9px; --r-sheet:16px;
   --shadow-base:0 1px 4px color-mix(in srgb,hsl(246 10% 9.3%) 5%,transparent);
   --shadow-pop:0 16px 40px -12px color-mix(in srgb,hsl(246 10% 9.3%) 22%,transparent);
-  --shadow-selected:0 0 0 1px #2448d8;
-  --shadow-focus:0 0 0 3px color-mix(in srgb,#2448d8 23%,#fff);
-  --ease:cubic-bezier(.3,.7,.3,1);
-  --ctl-h:52px; --measure-col:560px;
+  --shadow-selected:0 0 0 1px var(--accent);
+  --shadow-focus:0 0 0 3px color-mix(in srgb,var(--accent) 23%,#fff);
 }
 .scr-landing-borrow-or-debt *{box-sizing:border-box;margin:0;padding:0}
 .scr-landing-borrow-or-debt{-webkit-font-smoothing:antialiased}
