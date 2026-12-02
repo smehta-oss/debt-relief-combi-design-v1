@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "version-a-borrow",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:a"],
+      "port": 5173
+    },
+    {
+      "name": "version-b-bento",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:b"],
+      "port": 5174
+    }
+  ]
+}

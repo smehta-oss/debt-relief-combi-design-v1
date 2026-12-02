@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 60" width="216" height="60" role="img" aria-label="Lender A">
+<circle cx="30" cy="30" r="20" fill="#1f5bd8"/><path d="M21 38l9-17 9 17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="39" font-family="'Plus Jakarta Sans',Helvetica,Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="-0.5" fill="#16151a">Lender <tspan fill="#1f5bd8">A</tspan></text>
+</svg>

@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Forbes Advisor · Debt & Loan journey tokens
+   Core block = supplied by the design team, verbatim.
+   Extended block = values the screens already use, named so nothing is hard-coded.
+   ========================================================================== */
+
+/* ---- Core (supplied) ---- */
+:root,
+.fa{
+  --bg:#f7f3f0;
+  --card:#ffffff;
+  --raised:#fafafd;
+  --ink:#16151a;
+  --ink2:#56555f;
+  --muted:#6b6a74;
+  --line:#e7e6f0;
+  --accent:#2448d8;
+  --soft:#eaedfb;
+  --action:#16151a;
+  --callout:#f7efe2;
+  --callink:#48413a;
+  --promo:#2448d8;
+  --success:#0f9a74;
+  --danger:#cf3f2a;
+  --rating:#bb7d0d;
+  --qf:'Schnyder S', Georgia, serif;
+  --qw:700;
+  --qs:40px;
+  --qls:-0.02em;
+  --hw:700;
+  --ctl-h:52px;--r-control:12px;--r-card:14px;--r-pill:999px;
+  --ease:cubic-bezier(.3,.7,.3,1);
+}
+
+/* ---- Extended (derived from the screens) ---- */
+:root{
+  /* type families */
+  --font-display:'Schnyder S', Georgia, serif;
+  --font-body:'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-title:'Work Sans', system-ui, sans-serif;   /* bento and card titles */
+
+  /* surfaces used on the landing pages */
+  --bg-band:#efe9e3;      /* alternate warm band (borrow / debt section) */
+  --ink-dark:#0e0d12;     /* dark sections, photo overlays */
+  --footer:#2448D8;       /* journey footer bar */
+
+  /* section rhythm: same inset top and bottom, per breakpoint */
+  --section-pad:88px;
+  --cta-to-footer:66px;   /* journey: CTA block to footer, every screen */
+
+  /* layout */
+  --measure-col:560px;    /* journey question column */
+  --rail-w:384px;         /* journey right rail */
+  --rail-gap:64px;
+  --page-max:1200px;
+
+  /* elevation */
+  --shadow-card:0 2px 4px rgba(20,18,40,.06),0 18px 36px -18px rgba(20,18,40,.35);
+  --shadow-stage:inset 0 1px 0 #fff,0 24px 50px -28px rgba(20,18,40,.3);
+}
+@media (max-width:1099px){ :root{ --section-pad:72px; } }
+@media (max-width:640px){  :root{ --section-pad:56px; } }
+
+/* Breakpoints (for reference; CSS custom properties can't be used in media queries)
+   desktop  >= 1100px
+   tablet   641px – 1099px
+   mobile   <= 640px                                                          */

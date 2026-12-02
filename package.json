@@ -1,0 +1,26 @@
+{
+  "name": "debt-relief-combi-design-v1",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode borrow --port 5173",
+    "build": "vite build --mode borrow",
+    "preview": "vite preview",
+    "dev:a": "vite --mode borrow --port 5173 --strictPort",
+    "dev:b": "vite --mode bento --port 5174 --strictPort",
+    "build:a": "vite build --mode borrow --outDir dist/borrow",
+    "build:b": "vite build --mode bento --outDir dist/bento"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  },
+  "overrides": {
+    "rollup": "4.69.2"
+  }
+}

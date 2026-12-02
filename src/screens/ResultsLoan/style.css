@@ -1,0 +1,16 @@
+
+.scr-results-loan .res-d,.scr-results-loan .res-d{margin:0;background:#fff}
+.scr-results-loan .res-d .funnel{height:auto!important;min-height:0!important}.scr-results-loan .res-d .payroll-route>.funnel{min-height:100%!important}.scr-results-loan .res-d .funnel-results-facts dd.funnel-results-offer{align-items:flex-start!important;text-align:left}.scr-results-loan .res-d .funnel-results-offer svg{margin-top:2px}
+.scr-results-loan .res-d .funnel-body{overflow:visible!important}
+.scr-results-loan .res-d .funnel-body.is-results>.funnel-foot,.scr-results-loan .res-d .funnel-foot{min-height:64px;padding:0 28px!important;align-items:center!important;align-content:center}@media (max-width:767px){.scr-results-loan .res-d .funnel-body.is-results>.funnel-foot,.scr-results-loan .res-d .funnel-foot{min-height:0;padding:20px 18px!important;align-items:flex-start!important}}
+
+/* lead card:no blue border (all results screens) */.scr-results-loan .res-d .funnel-results-provider-card[data-lead]{border-color:var(--line)!important}
+
+.scr-results-loan .res-m,.scr-results-loan .res-m{margin:0;background:#fff}
+.scr-results-loan .res-m .funnel{height:auto!important;min-height:0!important}.scr-results-loan .res-m .payroll-route>.funnel{min-height:100%!important}.scr-results-loan .res-m .funnel-results-facts dd.funnel-results-offer{align-items:flex-start!important;text-align:left}.scr-results-loan .res-m .funnel-results-offer svg{margin-top:2px}
+.scr-results-loan .res-m .funnel-body{overflow:visible!important}
+.scr-results-loan .res-m .funnel-body.is-results>.funnel-foot,.scr-results-loan .res-m .funnel-foot{min-height:64px;padding:0 28px!important;align-items:center!important;align-content:center}@media (max-width:767px){.scr-results-loan .res-m .funnel-body.is-results>.funnel-foot,.scr-results-loan .res-m .funnel-foot{min-height:0;padding:20px 18px!important;align-items:flex-start!important}}
+
+/* lead card:no blue border (all results screens) */.scr-results-loan .res-m .funnel-results-provider-card[data-lead]{border-color:var(--line)!important}
+/* mobile:no empty band above the footer; discuss section sits below the top three */.scr-results-loan .res-m .funnel-shell-plain.is-results{padding-bottom:0!important}.scr-results-loan .res-m .funnel-results>.funnel-results-section{order:3}.scr-results-loan .res-m .funnel-results>.funnel-results-section:last-of-type{padding-bottom:40px!important}
+.scr-results-loan .res-m{display:none}@media (max-width:767px){.scr-results-loan .res-d{display:none}.scr-results-loan .res-m{display:block}}

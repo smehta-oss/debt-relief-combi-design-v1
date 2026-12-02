@@ -1,0 +1,5 @@
+.idx{max-width:720px;margin:0 auto;padding:56px 24px;font-family:var(--font-body);color:var(--ink)}
+body{margin:0}
+.idx h1{font-family:var(--font-display);font-size:40px;margin:0 0 8px}
+.idx h2{margin:36px 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.idx ul{margin:0;padding-left:18px;line-height:1.9}.idx a{color:var(--accent);font-weight:600;text-decoration:none}

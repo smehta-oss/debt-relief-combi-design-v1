@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+/* Work Sans: used by the landing-page bento and card titles */
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap');
+
+@font-face {
+  font-family: 'Schnyder S';
+  src: url('/fonts/SchnyderS-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+/* Demi is used by a few landing-page numbers (weights 400–600) */
+@font-face {
+  font-family: 'Schnyder S';
+  src: url('/fonts/SchnyderS-Demi.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+/* Licensed: serve from the journey repo, never a CDN */
