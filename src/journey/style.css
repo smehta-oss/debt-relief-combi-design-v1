@@ -237,3 +237,15 @@
 .scr-journey .jy-wait .r.now em{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.scr-journey .jy-wait .r.now i{animation:none}}
 .scr-journey .fa-nav.jy-nav-off{visibility:hidden;height:0;margin:0;overflow:hidden}
+
+/* Loading screen: one centred column, no rail (as in the reference) */
+.scr-journey .has-report.jy-solo{grid-template-columns:minmax(0,600px)!important;column-gap:0}
+.scr-journey .jy-solo .jy-wbar{margin:8px 0 34px;gap:16px}
+.scr-journey .jy-solo .jy-wtrack{height:8px}
+.scr-journey .jy-solo .jy-wbar b{font-size:14px}
+.scr-journey .jy-solo .fa-help{margin-top:12px}
+.scr-journey .jy-solo .jy-wait{gap:16px;margin-top:26px}
+.scr-journey .jy-solo .jy-wait .r{font-size:15px;gap:12px}
+.scr-journey .jy-solo .jy-wait .r i{width:22px;height:22px;border-width:1.5px}
+.scr-journey .jy-solo .jy-wait .r.ok i{background:var(--accent);border-color:var(--accent)}
+.scr-journey .jy-solo .jy-wait .r em{font-size:10.5px;letter-spacing:.14em}

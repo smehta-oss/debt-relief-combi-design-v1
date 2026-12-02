@@ -389,7 +389,7 @@ export default function Journey({ path: entry }) {
   return (
     <div className="scr scr-journey"><div className="j fa">
       <header className="j-hd"><a href="#/" aria-label="Home"><img src="/assets/img/forbes-advisor.svg" alt="Forbes Advisor" /></a><nav>Advertiser Disclosure</nav></header>
-      <div className="j-body has-report">
+      <div className={`j-body has-report ${matching ? 'jy-solo' : ''}`}>
         <main ref={mainRef}>
           <div className={`fa-nav ${matching ? "jy-nav-off" : ""}`}>
             <button type="button" className={`fa-back jy-back ${matching ? 'off' : ''}`} onClick={back} disabled={matching} aria-label={state.step === state.start ? 'Back to home' : 'Previous question'}><Arrow back /></button>
@@ -423,7 +423,7 @@ export default function Journey({ path: entry }) {
             </form>
           )}
         </main>
-        <Rail state={state} onSwitch={switchPath} />
+        {matching ? null : <Rail state={state} onSwitch={switchPath} />}
       </div>
       <footer className="j-ft"><span>Secured by Forbes Advisor</span><span><span>Privacy Policy</span><span>Terms</span><span>Licenses</span></span></footer>
       {sheet ? (
